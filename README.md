@@ -122,7 +122,7 @@ The libraries are the ones from my UI libraries videos and posts:
 - [The Best React UI Component Libraries in 2026, and How to Pick One](https://griffinwooldridge.com/blog/best-react-ui-component-libraries)
 - [6 React UI Libraries for Animation, Dashboards and AI Agents](https://griffinwooldridge.com/blog/react-ui-libraries-animation-dashboards-ai-agents)
 
-The write-up of this skill, with the test builds, is on my blog: [UI Libraries: A Free Claude Skill That Makes AI Build With Component Libraries](https://griffinwooldridge.com/blog/ui-libraries-claude-skill).
+The write-up of this skill, with the test builds, is on my blog: [UI Libraries: A Free Agent Skill That Makes AI Build With Component Libraries](https://griffinwooldridge.com/blog/ui-libraries-claude-skill).
 
 ## License
 
