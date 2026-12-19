@@ -1,5 +1,7 @@
 # ui-libraries
 
+![Claude and Codex connected to sixteen UI libraries](assets/header.jpg)
+
 An [agent skill](https://agentskills.io) that makes your AI coding agent build UI from component libraries instead of writing components from scratch. It is one `SKILL.md` folder in the open skills format, so it works in Claude Code, Codex, Cursor and any other agent that reads skills.
 
 Left alone, an AI agent hand-builds a toast, a dropdown or a drawer with default styling and broken keyboard behavior, then paints the app in the same cream page, single accent color and soft rounded cards as every other AI-built app. This skill changes both habits:
