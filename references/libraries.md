@@ -266,7 +266,7 @@ Emil Kowalski's `pick-ui-library` skill names one library per job. Its picks tha
 Emil Kowalski's skills carry the motion judgment. SKILL.md section 2 says when to load each. The user installs them; never install a skill yourself. Read on Dec 15 2026.
 
 - **Emil Kowalski's skills.** https://github.com/emilkowalski/skills (pages at https://aiforui.dev/skills). Install: `npx skills@latest add emilkowalski/skills`, or in Claude Code `/plugin marketplace add emilkowalski/skills` then `/plugin install emil@emilkowalski` (skills then carry an `emil:` prefix). The ones that matter here: `emil-design-eng` (the main rules, mostly animation), `animate` (build one animation with the right curve, duration and properties), `gestures` (drag, swipe, sheets), `choreograph` (several elements moving together), `review-animations` (strict review, user-run), `interrupt-ui` (interrupt every animation halfway and fix the ones that jump), `find-animation-opportunities` and `remove-animations` (what deserves motion and what does not), `animation-performance` (dropped frames). Its `pick-ui-library` covers the same ground as this skill; this skill's lookup order wins.
-- `review-animations`, `pick-ui-library`, `prototype`, `learn-taste` and `ask-emil` are user-run only (`disable-model-invocation`). An agent suggests them and never loads them.
+- `review-animations`, `pick-ui-library`, `prototype`, `learn-taste` and `ask-emil` are user-run only (marked `disable-model-invocation`, which Claude Code enforces). An agent suggests them and never loads them.
 
 ## Showpieces
 
@@ -350,8 +350,8 @@ At most one per page, and one across a multi-step flow. Each of these looks like
 ### 21st.dev
 - **Site:** https://21st.dev
 - **Job:** a marketplace where many design engineers publish components. The place to look when you need one specific thing and no library above has it.
-- **Search:** the 21st connector when it is connected, one screen, section or component per query. Its tool descriptions give the current calls. Otherwise search the site.
-- **Install:** take the component's code from the connector or the site and add it as a file. The CLI route (`npx shadcn@latest add` with a 21st registry URL) needs an API key; keep it in an environment variable referenced from `registries` in `components.json`, never pasted into a command or URL.
+- **Search:** the 21st.dev MCP server when it is connected, one screen, section or component per query. Its tool descriptions give the current calls. Otherwise search the site.
+- **Install:** take the component's code from the MCP server or the site and add it as a file. The CLI route (`npx shadcn@latest add` with a 21st registry URL) needs an API key; keep it in an environment variable referenced from `registries` in `components.json`, never pasted into a command or URL.
 - **Fit:** varies by author. Take structure and behavior; restyle to the project's tokens.
 - **Catch:** the free tier limits installs per day (2 when last checked). Pick before you pull.
 
@@ -368,7 +368,7 @@ A new project's theme comes from one of these, never from a palette mixed on the
 - **The user's brand.** Its colors and fonts go into the token file as they are.
 - **shadcn presets.** `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `sera`, `rhea`, chosen at `init -p <name>`. They differ in radius, density, font and icon set; compare them at https://ui.shadcn.com/create, which also makes a preset code for a custom mix. Change an existing project with `npx shadcn@latest apply <code> --only theme` (or `--only font`).
 - **tweakcn theme registry.** 42 complete themes (colors, fonts, radius, shadows, light and dark). List: https://tweakcn.com/r/themes/registry.json. Install: `npx shadcn@latest add https://tweakcn.com/r/themes/<name>.json -y`, with `--dry-run` first. Without `-y` it stops at a confirm prompt and applies nothing. In one test build (`vercel`, Dec 15 2026) it changed only the global CSS file, about 114 variables. It wrote `--font-sans: Geist, sans-serif`, which did not match the installed family name (`'Geist Variable'`), and self-referencing lines such as `--shadow-sm: var(--shadow-sm)` inside `@theme inline`; fix both after install. `modern-minimal`'s blue primary fails contrast under white text, and `vercel`'s `--destructive` fails as text at 3.75:1. Neutral bases that suit most products: `modern-minimal`, `vercel`, `mono`, `graphite`, `clean-slate`, `amber-minimal`, `supabase`, `twitter`, `caffeine`, `darkmatter`. The novelty ones (`cyberpunk`, `retro-arcade`, `candyland`, `claymorphism`, `neo-brutalism`, `doom-64`) are for a brief that asks for that.
-- **21st.dev community themes.** Search with the 21st connector (`type: theme`), judge by the preview because quality varies, and apply by replacing the `:root` and `.dark` blocks in the global CSS. Skip one that is somebody's brand unless it is the user's.
+- **21st.dev community themes.** Search with the 21st.dev MCP server (`type: theme`), judge by the preview because quality varies, and apply by replacing the `:root` and `.dark` blocks in the global CSS. Skip one that is somebody's brand unless it is the user's.
 - **BoardUI** ships its own tokens. Change its brand color through them and leave the rest.
 
 After applying one, load its fonts (a theme names a font and does not install it), check contrast with axe, and adjust at most the accent hue and the font.

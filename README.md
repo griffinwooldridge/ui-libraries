@@ -1,6 +1,6 @@
 # ui-libraries
 
-A [Claude Code](https://claude.com/claude-code) skill that makes your agent build UI from component libraries instead of writing components from scratch.
+An [agent skill](https://agentskills.io) that makes your AI coding agent build UI from component libraries instead of writing components from scratch. It is one `SKILL.md` folder in the open skills format, so it works in Claude Code, Codex, Cursor and any other agent that reads skills.
 
 Left alone, an AI agent hand-builds a toast, a dropdown or a drawer with default styling and broken keyboard behavior, then paints the app in the same cream page, single accent color and soft rounded cards as every other AI-built app. This skill changes both habits:
 
@@ -13,14 +13,18 @@ Left alone, an AI agent hand-builds a toast, a dropdown or a drawer with default
 
 ## Install
 
-```bash
-git clone https://github.com/griffinwooldridge/ui-libraries ~/.claude/skills/ui-libraries
-```
-
-Or with the [skills CLI](https://github.com/vercel-labs/skills), which also works for other agents:
+With the [skills CLI](https://github.com/vercel-labs/skills), which installs it for whichever agents you pick (Claude Code, Codex, Cursor, OpenCode and more):
 
 ```bash
 npx skills@latest add griffinwooldridge/ui-libraries -g
+```
+
+To target one agent, add `-a` with its name, for example `-a codex` or `-a claude-code`. Leave off `-g` to install it into the current project only.
+
+Or copy the folder into your agent's skills directory yourself. For Claude Code:
+
+```bash
+git clone https://github.com/griffinwooldridge/ui-libraries ~/.claude/skills/ui-libraries
 ```
 
 The audit script needs Python 3.9 or later and uses only the standard library. There is nothing else to set up.
@@ -31,11 +35,11 @@ Optional, and recommended: the skill hands motion decisions (easing, duration, w
 npx skills@latest add emilkowalski/skills
 ```
 
-It also uses the [Mobbin](https://mobbin.com) and [21st.dev](https://21st.dev) MCP servers for references and component search when they are connected, and works without them.
+It also uses the [Mobbin](https://mobbin.com) and [21st.dev](https://21st.dev) MCP servers for references and component search when your agent has them connected, and works without them.
 
 ## Use
 
-The skill loads on its own when you ask Claude Code to build or change visible UI. You can also call it by name:
+The skill loads on its own when you ask your agent to build or change visible UI. You can also ask for it by name, which in Claude Code is a slash command:
 
 > /ui-libraries build the billing settings page
 
@@ -63,7 +67,7 @@ Every reply ends with the manifest (one row per UI job, with its source and inst
 
 ### The audit
 
-Run it from a project root:
+Run it from a project root, using the path where your agent keeps the skill (`~/.claude/skills/ui-libraries` for a global Claude Code install, `.agents/skills/ui-libraries` for a project install with the skills CLI):
 
 ```bash
 python3 ~/.claude/skills/ui-libraries/scripts/audit.py
@@ -89,7 +93,7 @@ A hand-built component starts with one line that says what it is and where the a
 
 ## Test builds
 
-I ran the skill on five empty folders with a one-paragraph brief each and no brand. These are the results from the final version. None of them declared a hand-built exception, and the audit came back clean on all five.
+I ran the skill in Claude Code on five empty folders with a one-paragraph brief each and no brand. These are the results from the final version. None of them declared a hand-built exception, and the audit came back clean on all five.
 
 | | |
 |---|---|
@@ -100,8 +104,11 @@ I ran the skill on five empty folders with a one-paragraph brief each and no bra
 
 The dashboard at the top uses shadcn/ui with the tweakcn `vercel` theme.
 
+I also ran it once in Codex CLI, installed with `npx skills add -a codex`, on a small change to the dashboard (an export menu with a toast). The prompt did not name the skill. Codex read it on its own, ran the audit before and after, built the menu from the project's own dropdown, button and toast, and the audit came back clean. Cursor and other agents should behave the same way, and I have not tested them.
+
 ## Limits
 
+- Tested in Claude Code (five full builds) and Codex CLI (one small change). Other agents that read `SKILL.md` folders are untested.
 - With no brand in the brief, the skill picks a neutral theme and one accent. The results are clean and consistent, and they look like well-made shadcn apps. Give it a brand or ask for character if you want more identity.
 - The library entries were read from each library's docs in December 2026. These libraries change monthly, so the skill tells the agent to dry-run every install before trusting an entry.
 - The catalog is React. On Vue, Svelte and other stacks the process is the same and the app's existing system still wins, but the catalog has less to offer.
