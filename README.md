@@ -17,6 +17,12 @@ Left alone, an AI agent hand-builds a toast, a dropdown or a drawer with default
 git clone https://github.com/griffinwooldridge/ui-libraries ~/.claude/skills/ui-libraries
 ```
 
+Or with the [skills CLI](https://github.com/vercel-labs/skills), which also works for other agents:
+
+```bash
+npx skills@latest add griffinwooldridge/ui-libraries -g
+```
+
 The audit script needs Python 3.9 or later and uses only the standard library. There is nothing else to set up.
 
 Optional, and recommended: the skill hands motion decisions (easing, duration, what moves and what stays still) to [Emil Kowalski's skills](https://github.com/emilkowalski/skills) when they are installed.
