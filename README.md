@@ -9,7 +9,7 @@ Left alone, an AI agent hand-builds a toast, a dropdown or a drawer with default
 - **The theme is sourced too.** On a new project the colors, type, radius and shadows come from your brand, a shadcn preset or a published theme. The agent adjusts it and never mixes a palette of its own.
 - **An audit script checks the diff.** It flags raw `<button>` and `<input>` tags, click handlers on `div`s, hand-rolled dialogs and menus, primitives imported straight into feature code, and hard-coded colors, radii and fonts.
 
-![A dashboard built with the skill](assets/dashboard.jpg)
+![Close-ups from four apps built with the skill](assets/components.jpg)
 
 ## Install
 
@@ -95,14 +95,31 @@ A hand-built component starts with one line that says what it is and where the a
 
 I ran the skill in Claude Code on five empty folders with a one-paragraph brief each and no brand. These are the results from the final version. None of them declared a hand-built exception, and the audit came back clean on all five.
 
-| | |
-|---|---|
-| ![Agent workspace](assets/agent-workspace.jpg) | ![AI support chat](assets/chat.jpg) |
-| Agent workspace. shadcn/ui, `nova` preset | AI support chat. shadcn/ui chat set, `nova` preset |
-| ![Landing page](assets/landing-page.jpg) | ![Habit tracker](assets/habit-tracker.jpg) |
-| Landing page. shadcn/ui `nova` preset, one React Bits background | Habit tracker. shadcn/ui `maia` preset, one Bencho interaction |
+**Dashboard.** shadcn/ui with the tweakcn `vercel` theme.
 
-The dashboard at the top uses shadcn/ui with the tweakcn `vercel` theme.
+![Dashboard KPI cards and revenue chart](assets/dashboard.jpg)
+
+![Orders table with a row menu open](assets/dashboard-orders.jpg)
+
+**Agent workspace.** shadcn/ui `nova` preset. The agent stops before a risky action and shows what will change.
+
+![Approval step in the agent workspace](assets/agent-workspace.jpg)
+
+**AI support chat.** shadcn/ui chat set, `nova` preset.
+
+![Support chat answer with a knowledge-base search](assets/chat.jpg)
+
+![Support chat answer with a code block and the composer](assets/chat-code.jpg)
+
+**Landing page.** shadcn/ui `nova` preset, one React Bits background.
+
+![Landing page hero](assets/landing-page.jpg)
+
+![Landing page pricing section](assets/landing-pricing.jpg)
+
+**Habit tracker.** shadcn/ui `maia` preset, one Bencho interaction.
+
+![Habit tracker onboarding and today view](assets/habit-tracker.jpg)
 
 I also ran it once in Codex CLI, installed with `npx skills add -a codex`, on a small change to the dashboard (an export menu with a toast). The prompt did not name the skill. Codex read it on its own, ran the audit before and after, built the menu from the project's own dropdown, button and toast, and the audit came back clean. Cursor and other agents should behave the same way, and I have not tested them.
 
